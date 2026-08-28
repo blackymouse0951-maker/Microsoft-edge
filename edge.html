@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Baru</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    /* Video Background Fullscreen */
+    #bg-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -2;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    /* Lapisan Overlay Gelap */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    #clock {
+      font-size: 5.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    #greeting {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Form Pencarian Bing */
+    .search-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .search-form input {
+      padding: 14px 22px;
+      width: 380px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .search-form input::placeholder {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .search-form input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-form button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #0078d4;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-form button:hover {
+      background: #005a9e;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video Background -->
+  <video autoplay muted loop id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay Transparan -->
+  <div class="overlay"></div>
+
+  <!-- Konten Tab Baru -->
+  <div class="container">
+    <h1 id="clock">00:00</h1>
+    <p id="greeting">Selamat Datang!</p>
+
+    <form action="https://www.bing.com/search" method="get" class="search-form">
+      <input type="text" name="q" placeholder="Cari di web..." autocomplete="off" required>
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+
+  <!-- JavaScript Jam Realtime -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
